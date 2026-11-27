@@ -130,7 +130,7 @@ This model preserves individual:
 - Maintenance transactions
 - Car-accident participations
 
-The transaction-level design provides greater drill-down capability, while Version 1 is optimised for the required management-level analytical queries.
+The transaction-level design provides greater drill-down capability, while Version 1 is optimised for management-level analytical queries.
 
 ## Validation
 
@@ -145,6 +145,12 @@ The warehouse was validated against the cleaned operational data.
 Maintenance expenditure was independently validated at **$302,900**.
 
 Business-query results from the dimensional warehouse were also cross-checked against the cleaned operational tables.
+
+## Power BI Dashboard
+
+The final dimensional warehouse was connected to Power BI for descriptive analysis of passenger demand, maintenance expenditure, vehicle costs, and accident patterns.
+
+![Power BI Dashboard](images/powerbi_dashboard.png)
 
 ## Example Analytical Results
 
@@ -189,11 +195,25 @@ By zone:
 
 Severe-damage incidents accounted for **178 accident participations**.
 
+## Example Business Queries
+
+The warehouse supports analytical questions such as:
+
+- How many bookings were made by IT faculty passengers in July using buses?
+- How many bookings were made by each passenger age group?
+- How many maintenance records involved teams associated with research centre CE04?
+- What was the total maintenance cost by maintenance type for mini buses?
+- How many accident participations occurred for specific cars and zones?
+- Which error codes were associated with accidents for individual vehicles?
+- How many severe-damage accident participations were associated with a specific car?
+
 ## Management Insight
 
 The analysis indicates that passenger demand is concentrated among young and middle-aged users, while buses account for the highest overall maintenance expenditure.
 
 A network-wide preventive maintenance and safety-monitoring strategy would therefore be appropriate, with additional attention given to bus maintenance costs and severe-damage incidents.
+
+Passenger demand patterns can also support fleet-allocation and capacity-planning decisions.
 
 ## Repository Structure
 
@@ -208,7 +228,8 @@ moncity-data-warehouse/
 ├── images/
 │   ├── operational_erd.png
 │   ├── v1_star_schema.png
-│   └── v2_star_schema.png
+│   ├── v2_star_schema.png
+│   └── powerbi_dashboard.png
 │
 └── README.md
 ```
@@ -225,15 +246,38 @@ Run them in this order:
 3. 03_validation_and_business_queries.sql
 ```
 
-The first script profiles and prepares cleaned working tables.
+### 1. Data Exploration and Cleaning
 
-The second builds and populates the aggregated Version-1 dimensional warehouse.
+Profiles the operational database, identifies data-quality issues, creates cleaned working tables, and validates the corrections.
 
-The third validates the warehouse and executes the analytical business queries.
+### 2. Version-1 Warehouse Implementation
+
+Creates and populates the aggregated fact tables, dimensions, bridge structures, primary keys, and foreign keys.
+
+### 3. Validation and Business Queries
+
+Validates warehouse totals and executes analytical queries against the dimensional model.
+
+## Key Data-Engineering Concepts Demonstrated
+
+- Operational database profiling
+- Data-quality remediation
+- Referential-integrity validation
+- Dimensional modelling
+- Fact-table grain definition
+- Aggregated warehouse design
+- Transaction-level warehouse design
+- Many-to-many bridge modelling
+- Controlled unknown members
+- Primary and foreign key enforcement
+- Cross-validation between source and warehouse data
+- Business intelligence reporting
 
 ## Data Availability
 
-The original MonCity operational dataset is not included in this repository. The repository contains the SQL implementation, dimensional designs, and project documentation required to demonstrate the data-engineering workflow.
+The original MonCity operational dataset is not included in this repository.
+
+The repository contains the SQL implementation, dimensional designs, visualisations, and documentation required to demonstrate the data-engineering workflow without redistributing the original source database.
 
 ## Author
 
